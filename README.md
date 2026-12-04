@@ -75,9 +75,13 @@ jobs:
           comment: false          # opt-in PR comment
 ```
 
-One-time setup: issue an api-key in the console (Settings → API keys) and
-store it as the `ARGUS_API_KEY` Actions secret. Every run is billed
-idempotently — see [Billing](#billing).
+One-time setup: log in at [console.argus-lab.tech](https://console.argus-lab.tech),
+open the dashboard → **Billing** → **CI api-key** → **Issue api-key**, copy the
+key and store it as the `ARGUS_API_KEY` Actions secret (`gh secret set
+ARGUS_API_KEY`). This REST api-key is separate from the MCP connector token
+(`argmcp_…` embedded in the `/mcp` URL) — the REST API answers
+`401 invalid_api_key` to MCP tokens. Every run is billed idempotently —
+see [Billing](#billing).
 
 Pin a specific release instead of the floating major if you want freeze:
 `igor-vii/argus-action@v2.1.3`.

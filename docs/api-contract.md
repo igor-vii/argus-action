@@ -37,10 +37,16 @@ already-completed run and debits.
 
 `Authorization: Bearer <api-key>` on every call. The key maps 1:1 to an
 account and resolves server-side to `account_id` + current balance. Keys are
-issued and rotated in the console (Settings → API keys); consumers store them
-as GitHub Actions secrets (`ARGUS_API_KEY`). A leaked key is revoked, not
-re-scoped. **Calls without a valid key get `401`** — including
-`GET /api/v1/engine/bundle` (probed by the scheduled dogfood workflow).
+issued and rotated in the console dashboard (Billing section → "CI api-key"
+card → **Issue api-key** / **Rotate**; implemented as `GET/POST
+/api/account/api-key` — the shipped console has no separate Settings page);
+consumers store them as GitHub Actions secrets (`ARGUS_API_KEY`). The CI
+api-key is distinct from the MCP connector token (`argmcp_…`, managed via
+`GET/POST /api/account/mcp-token`): REST endpoints answer `401
+invalid_api_key` to MCP tokens (verified against the live console,
+2026-12-05). A leaked key is revoked, not re-scoped. **Calls without a valid
+key get `401`** — including `GET /api/v1/engine/bundle` (probed by the
+scheduled dogfood workflow).
 
 ## `POST /api/v1/runs`
 
